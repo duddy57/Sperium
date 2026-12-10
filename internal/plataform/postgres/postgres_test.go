@@ -48,7 +48,7 @@ func TestConnect_Success_And_Metrics(t *testing.T) {
 	connStr, err := pgContainer.ConnectionString(ctx, "sslmode=disable")
 	require.NoError(t, err)
 
-	pool, err := Open(ctx, connStr, "teste_service" )
+	pool, err := Open(ctx, connStr, "teste_service")
 	require.NoError(t, err)
 	require.NotNil(t, pool)
 	defer pool.Close()
