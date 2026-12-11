@@ -91,12 +91,11 @@ func (x *Member) GetCreatedAt() *timestamppb.Timestamp {
 }
 
 type AddMemberRequest struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	OrganizationId string                 `protobuf:"bytes,1,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
-	Email          string                 `protobuf:"bytes,2,opt,name=email,proto3" json:"email,omitempty"`
-	Role           string                 `protobuf:"bytes,3,opt,name=role,proto3" json:"role,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Email         string                 `protobuf:"bytes,2,opt,name=email,proto3" json:"email,omitempty"`
+	Role          string                 `protobuf:"bytes,3,opt,name=role,proto3" json:"role,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *AddMemberRequest) Reset() {
@@ -127,13 +126,6 @@ func (x *AddMemberRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use AddMemberRequest.ProtoReflect.Descriptor instead.
 func (*AddMemberRequest) Descriptor() ([]byte, []int) {
 	return file_sperium_identity_v1_members_proto_rawDescGZIP(), []int{1}
-}
-
-func (x *AddMemberRequest) GetOrganizationId() string {
-	if x != nil {
-		return x.OrganizationId
-	}
-	return ""
 }
 
 func (x *AddMemberRequest) GetEmail() string {
@@ -195,10 +187,9 @@ func (x *AddMemberResponse) GetMember() *Member {
 }
 
 type ListMemberRequest struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	OrganizationId string                 `protobuf:"bytes,1,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ListMemberRequest) Reset() {
@@ -229,13 +220,6 @@ func (x *ListMemberRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use ListMemberRequest.ProtoReflect.Descriptor instead.
 func (*ListMemberRequest) Descriptor() ([]byte, []int) {
 	return file_sperium_identity_v1_members_proto_rawDescGZIP(), []int{3}
-}
-
-func (x *ListMemberRequest) GetOrganizationId() string {
-	if x != nil {
-		return x.OrganizationId
-	}
-	return ""
 }
 
 type ListMemberResponse struct {
@@ -292,15 +276,13 @@ const file_sperium_identity_v1_members_proto_rawDesc = "" +
 	"\x05email\x18\x02 \x01(\tR\x05email\x12\x12\n" +
 	"\x04role\x18\x03 \x01(\tR\x04role\x129\n" +
 	"\n" +
-	"created_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"e\n" +
-	"\x10AddMemberRequest\x12'\n" +
-	"\x0forganization_id\x18\x01 \x01(\tR\x0eorganizationId\x12\x14\n" +
+	"created_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"S\n" +
+	"\x10AddMemberRequest\x12\x14\n" +
 	"\x05email\x18\x02 \x01(\tR\x05email\x12\x12\n" +
-	"\x04role\x18\x03 \x01(\tR\x04role\"H\n" +
+	"\x04role\x18\x03 \x01(\tR\x04roleJ\x04\b\x01\x10\x02R\x0forganization_id\"H\n" +
 	"\x11AddMemberResponse\x123\n" +
-	"\x06member\x18\x01 \x01(\v2\x1b.sperium.identity.v1.MemberR\x06member\"<\n" +
-	"\x11ListMemberRequest\x12'\n" +
-	"\x0forganization_id\x18\x01 \x01(\tR\x0eorganizationId\"K\n" +
+	"\x06member\x18\x01 \x01(\v2\x1b.sperium.identity.v1.MemberR\x06member\"*\n" +
+	"\x11ListMemberRequestJ\x04\b\x01\x10\x02R\x0forganization_id\"K\n" +
 	"\x12ListMemberResponse\x125\n" +
 	"\amembers\x18\x01 \x03(\v2\x1b.sperium.identity.v1.MemberR\amembers2\xcb\x01\n" +
 	"\x0eMembersService\x12Z\n" +

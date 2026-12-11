@@ -9,8 +9,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/duddy57/sperium/gen/sperium/identity/v1/identityv1connect"
 	"github.com/duddy57/sperium/internal/identity"
+	"github.com/duddy57/sperium/internal/plataform/authn"
 	"github.com/duddy57/sperium/internal/plataform/config"
 	"github.com/duddy57/sperium/internal/plataform/logs"
 	"github.com/duddy57/sperium/internal/plataform/postgres"
@@ -59,10 +59,18 @@ func run() error {
 	srv.AddCheck("postgres", pool.Ping)
 
 	store := identity.NewPostgresStore(pool)
-	orgs := identity.NewHandler(store)
-	srv.Handle(identityv1connect.NewOrganizationServiceHandler(orgs, rpc.HandlerOptions(log)))
-	members := identity.NewMemberHandler(store, log)
-	srv.Handle(identityv1connect.NewMembersServiceHandler(members, rpc.HandlerOptions(log)))
+	tokens := authn.NewVerifier(authn.NewRemote(
+		config.MustString("JWKS_URL"),
+		log,
+	))
+
+	// orgs := identity.NewHandler(store)
+	// srv.Handle(identityv1connect.NewOrganizationServiceHandler(orgs, rpc.HandlerOptions(log)))
+	// members := identity.NewMemberHandler(store, log)
+	// srv.Handle(identityv1connect.NewMembersServiceHandler(members, rpc.HandlerOptions(log)))
+	//
+
+	identity.Mount(srv, store, store, rpc.HandlerOptions(log, tokens))
 
 	return srv.Run(ctx, config.String("IDENTITY_PORT", "8081"), config.Duration("SHUTDOWN_TIMEOUT", 10*time.Second))
 

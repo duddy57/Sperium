@@ -8,29 +8,32 @@ import (
 	"net/http"
 
 	"github.com/duddy57/sperium/gen/sperium/identity/v1/identityv1connect"
+	"github.com/duddy57/sperium/internal/plataform/authn"
 )
 
 type API struct {
 	log     *slog.Logger
 	orgs    identityv1connect.OrganizationServiceClient
 	members identityv1connect.MembersServiceClient
+	tokens *authn.Signer
 }
 
-func New(log *slog.Logger, orgs identityv1connect.OrganizationServiceClient, members identityv1connect.MembersServiceClient) *API {
+func New(log *slog.Logger, orgs identityv1connect.OrganizationServiceClient, members identityv1connect.MembersServiceClient, tokens *authn.Signer) *API {
 	return &API{
 		log:     log,
 		orgs:    orgs,
 		members: members,
+		tokens: tokens,
 	}
 }
 
 func (a *API) Handler() http.Handler {
 	mux := http.NewServeMux()
-	mux.HandleFunc("POST /v1/organizations", a.createOrganization)
-	mux.HandleFunc("GET /v1/organizations/{id}", a.getOrganization)
+	mux.HandleFunc("POST /v1/organizations", a.identify(a.createOrganization))
+	mux.HandleFunc("GET /v1/organizations/{id}", a.identify(a.getOrganization))
 
-	mux.HandleFunc("GET /v1/organizations/{org}/members", a.listMembers)
-	mux.HandleFunc("POST /v1/organizations/{org}/members", a.addMember)
+	mux.HandleFunc("GET /v1/organizations/{org}/members", a.identify(a.listMembers))
+	mux.HandleFunc("POST /v1/organizations/{org}/members", a.identify(a.addMember))
 
 	return a.observe(mux)
 }

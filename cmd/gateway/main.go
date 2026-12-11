@@ -11,6 +11,7 @@ import (
 
 	"github.com/duddy57/sperium/gen/sperium/identity/v1/identityv1connect"
 	"github.com/duddy57/sperium/internal/gateway"
+	"github.com/duddy57/sperium/internal/plataform/authn"
 	"github.com/duddy57/sperium/internal/plataform/config"
 	"github.com/duddy57/sperium/internal/plataform/logs"
 	"github.com/duddy57/sperium/internal/plataform/rpc"
@@ -37,10 +38,24 @@ func run() error {
 
 	orgs := rpc.NewClient(identityv1connect.NewOrganizationServiceClient, "localhost:8081", log)
 	members := rpc.NewClient(identityv1connect.NewMembersServiceClient, "localhost:8081", log)
+	key := authn.NewKey()
+	if key, err := authn.ParseKey(config.MustString("TOKEN_SIGNING_KEY")); err != nil {
+		return err
+	}
+
+	tokens := authn.NewSigner(key)
+
 
 	srv := server.New(log)
 
-	srv.Handle("/v1/", gateway.New(log, orgs, members).Handler())
+	srv.Handle("GET "+authn.JWKSPath, tokens.Keys())
+
+	srv.Handle("/v1/", gateway.New(
+	log,
+	orgs,
+	members,
+	tokens,
+	).Handler())
 
 	return srv.Run(ctx, config.String("GATEWAY_PORT", "8080"), config.Duration("SHUTDOWN_TIMEOUT", 10*time.Second))
 }

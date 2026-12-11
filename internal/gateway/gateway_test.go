@@ -17,6 +17,7 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"github.com/dev-marker/pulse/api"
+	"github.com/duddy57/sperium/internal/plataform/authn"
 )
 
 // A logger that says nothing, and the key these tests' gateway signs with.

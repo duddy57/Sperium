@@ -17,7 +17,8 @@ message Member {
 }
 
 message AddMemberRequest {
-  string organization_id = 1;
+  reserved 1;
+  reserved "organization_id";
   string email = 2;
   string role = 3;
 }
@@ -25,7 +26,8 @@ message AddMemberResponse {
   Member member = 1;
 }
 message ListMemberRequest {
-  string organization_id = 1;
+  reserved 1;
+  reserved "organization_id";
 }
 message ListMemberResponse {
   repeated Member members = 1;

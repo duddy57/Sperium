@@ -6,21 +6,23 @@ import (
 	"time"
 
 	"connectrpc.com/connect"
+	"github.com/duddy57/sperium/internal/plataform/authn"
 )
 
-func HandlerOptions(log *slog.Logger) connect.HandlerOption {
+const DefaultTimeout = 2 * time.Second
+
+func HandlerOptions(log *slog.Logger, tokens *authn.Verifier) connect.HandlerOption {
 	return connect.WithHandlerOptions(
-		connect.WithInterceptors(requestID(), logging(log)),
+		connect.WithInterceptors(requestID(), authenticate(log, tokens), logging(log)),
+
 		recovered(log),
 	)
 }
 
-const DefaultTimeout = 2 * time.Second
-
 func NewClient[T any](
 	newClient func(connect.HTTPClient, string, ...connect.ClientOption) T, baseURL string, log *slog.Logger,
 ) T {
-	return newClient(httpClient, baseURL, connect.WithInterceptors(requestID(), logging(log), deadline(DefaultTimeout)))
+	return newClient(httpClient, baseURL, connect.WithInterceptors(requestID(), bearer(), logging(log), deadline(DefaultTimeout)))
 }
 
 var httpClient = newHTTPClient()

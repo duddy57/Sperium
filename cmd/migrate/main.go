@@ -19,13 +19,13 @@ func main() {
 		fmt.Fprintln(os.Stderr, "migrate: ", err)
 		os.Exit(1)
 	}
-	if err := run(os.Args[1:]); err != nil {
+	if err := run(); err != nil {
 		fmt.Fprintln(os.Stderr, "migrate:", err)
 		os.Exit(1)
 	}
 }
 
-func run(args []string) error {
+func run() error {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 

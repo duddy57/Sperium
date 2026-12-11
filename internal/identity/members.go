@@ -8,7 +8,6 @@ import (
 	"uuid"
 
 	identityv1 "github.com/duddy57/sperium/gen/sperium/identity/v1"
-	"github.com/duddy57/sperium/internal/identity/db"
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
 
@@ -31,7 +30,7 @@ type MemberHandler struct {
 	log   *slog.Logger
 }
 
-func NewMemberHandler(store *PostgresStore, log *slog.Logger) *MemberHandler {
+func NewMemberHandler(store *PostgresStore) *MemberHandler {
 	return &MemberHandler{store: store}
 }
 
@@ -42,9 +41,6 @@ func (h *MemberHandler) AddMember(ctx context.Context, req *identityv1.AddMember
 func (h *MemberHandler) ListMember(
 	ctx context.Context, req *identityv1.ListMemberRequest,
 ) (*identityv1.ListMemberResponse, error) {
-	var rows []db.Member
-	err := tenant.
-	
 	members, err := h.store.ListMember(ctx)
 	if err != nil {
 		return nil, coded(err)

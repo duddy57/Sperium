@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"connectrpc.com/connect"
+	"github.com/duddy57/sperium/internal/plataform/tenant"
 )
 
 func requestID() connect.UnaryInterceptorFunc {
@@ -38,6 +39,10 @@ func logging(log *slog.Logger) connect.UnaryInterceptorFunc {
 				"ms", time.Since(start).Milliseconds(),
 				"request_id", RequestID(ctx),
 			}
+
+			if id, ok := tenant.From(ctx); ok {
+				attrs = append(attrs, "tenant", id)
+			}
 			server := !req.Spec().IsClient
 			switch {
 			case failed:
@@ -47,6 +52,10 @@ func logging(log *slog.Logger) connect.UnaryInterceptorFunc {
 			}
 			if server && code == connect.CodeInternal.String() {
 				err = internal()
+			}
+
+			if server && errors.Is(err, context.DeadlineExceeded) {
+				err = connect.NewError(connect.CodeDeadlineExceeded, err)
 			}
 			return res, err
 		}
@@ -59,6 +68,8 @@ func classify(err error) (code string, failed bool) {
 		return "ok", false
 	case errors.Is(err, context.Canceled):
 		return connect.CodeCanceled.String(), false
+	case errors.Is(err, context.DeadlineExceeded):
+		return connect.CodeDeadlineExceeded.String(), true
 	case c == connect.CodeUnknown, c == connect.CodeInternal:
 		return connect.CodeInternal.String(), true
 	case c == connect.CodeUnavailable, c == connect.CodeDeadlineExceeded:
