@@ -17,10 +17,6 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"github.com/dev-marker/pulse/api"
-	identityv1 "github.com/dev-marker/pulse/gen/pulse/identity/v1"
-	"github.com/dev-marker/pulse/gen/pulse/identity/v1/identityv1connect"
-	"github.com/dev-marker/pulse/internal/platform/authn"
-	"github.com/dev-marker/pulse/internal/platform/authz"
 )
 
 // A logger that says nothing, and the key these tests' gateway signs with.

@@ -27,7 +27,6 @@ func (s stub) GetOrganization(
 	return &identityv1.GetOrganizationResponse{}, s.get(ctx)
 }
 
-
 func serve(t *testing.T, get func(ctx context.Context) error) (string, *bytes.Buffer) {
 	return serveMux(t, func(mux *http.ServeMux, opts connect.HandlerOption) {
 		mux.Handle(identityv1connect.NewOrganizationServiceHandler(stub{get: get}, opts))

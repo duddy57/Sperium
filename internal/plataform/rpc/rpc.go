@@ -15,23 +15,21 @@ func HandlerOptions(log *slog.Logger) connect.HandlerOption {
 	)
 }
 
-
 const DefaultTimeout = 2 * time.Second
-
 
 func NewClient[T any](
 	newClient func(connect.HTTPClient, string, ...connect.ClientOption) T, baseURL string, log *slog.Logger,
 ) T {
-return newClient(httpClient, baseURL, connect.WithInterceptors(requestID(), logging(log), deadline(DefaultTimeout)))
+	return newClient(httpClient, baseURL, connect.WithInterceptors(requestID(), logging(log), deadline(DefaultTimeout)))
 }
 
 var httpClient = newHTTPClient()
 
-func newHTTPClient() *http.Client{
-t := http.DefaultTransport.(*http.Transport).Clone()
-t.Protocols = new(http.Protocols)
-t.Protocols.SetUnencryptedHTTP2(true)
-return &http.Client{
-Transport: t,
-}
+func newHTTPClient() *http.Client {
+	t := http.DefaultTransport.(*http.Transport).Clone()
+	t.Protocols = new(http.Protocols)
+	t.Protocols.SetUnencryptedHTTP2(true)
+	return &http.Client{
+		Transport: t,
+	}
 }

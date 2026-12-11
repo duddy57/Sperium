@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package sperium.identity.v1;
+
+import "google/protobuf/timestamp.proto";
+
+service MembersService {
+  rpc AddMember(AddMemberRequest) returns (AddMemberResponse);
+  rpc ListMember(ListMemberRequest) returns (ListMemberResponse);
+}
+
+message Member {
+  string id = 1;
+  string email = 2;
+  string role = 3;
+  google.protobuf.Timestamp created_at = 4;
+}
+
+message AddMemberRequest {
+  string organization_id = 1;
+  string email = 2;
+  string role = 3;
+}
+message AddMemberResponse {
+  Member member = 1;
+}
+message ListMemberRequest {
+  string organization_id = 1;
+}
+message ListMemberResponse {
+  repeated Member members = 1;
+}

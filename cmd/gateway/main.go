@@ -35,12 +35,12 @@ func run() error {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-		orgs := rpc.NewClient(identityv1connect.NewOrganizationServiceClient, "localhost:8081", log)
-
+	orgs := rpc.NewClient(identityv1connect.NewOrganizationServiceClient, "localhost:8081", log)
+	members := rpc.NewClient(identityv1connect.NewMembersServiceClient, "localhost:8081", log)
 
 	srv := server.New(log)
 
-	srv.Handle("/v1/", gateway.New(log, orgs).Handler())
+	srv.Handle("/v1/", gateway.New(log, orgs, members).Handler())
 
 	return srv.Run(ctx, config.String("GATEWAY_PORT", "8080"), config.Duration("SHUTDOWN_TIMEOUT", 10*time.Second))
 }

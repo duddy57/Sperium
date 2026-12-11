@@ -1,4 +1,4 @@
-.PHONY: up down test test-race lint format proto
+.PHONY: up down test test-race lint format proto migrate sqlc
 
 up:
 	docker compose up -d --wait
@@ -8,6 +8,12 @@ lint:
 
 format:
 	GOOS=linux golangci-lint fmt
+
+migrate:
+	go run ./cmd/migrate/main.go
+
+sqlc:
+	sqlc generate
 
 down:
 	docker compose down -v

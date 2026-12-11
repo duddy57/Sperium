@@ -6,7 +6,7 @@ services:
       POSTGRES_USER: ${DB_USER:-sperium_user}
       POSTGRES_PASSWORD: ${DB_PASS:-sperium_pass}
     ports:
-      - "5432:5432"
+      - ${DB_PORT:-5432}:5432
     volumes:
       - ./deploy/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     # - ./deploy/postgres/keys.sql:/docker-entrypoint-initdb.d/keys.sql:ro

@@ -25,11 +25,11 @@ func (a *API) observe(next http.Handler) http.Handler {
 }
 
 type recorder struct {
-http.ResponseWriter
-status int
+	http.ResponseWriter
+	status int
 }
 
-func(r *recorder) WriteHeader(status int) {
+func (r *recorder) WriteHeader(status int) {
 	r.status = status
 	r.ResponseWriter.WriteHeader(status)
 }

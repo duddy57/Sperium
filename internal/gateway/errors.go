@@ -17,7 +17,6 @@ type kind struct {
 	title  string
 }
 
-
 var (
 	invalidRequest   = kind{http.StatusBadRequest, "invalid-request", "Invalid request"}
 	unauthenticated  = kind{http.StatusUnauthorized, "unauthenticated", "Not authenticated"}
@@ -73,7 +72,6 @@ func (a *API) fail(w http.ResponseWriter, r *http.Request, err error) {
 	answer(w, r, k, detail, nil)
 }
 
-
 func answer(w http.ResponseWriter, r *http.Request, k kind, detail string, more func(*api.Problem)) {
 	p := api.Problem{Type: problems + k.name, Title: k.title, Status: k.status, Instance: &r.URL.Path}
 	if detail != "" {
@@ -89,7 +87,6 @@ func answer(w http.ResponseWriter, r *http.Request, k kind, detail string, more 
 	w.WriteHeader(k.status)
 	_ = json.NewEncoder(w).Encode(p)
 }
-
 
 func routed(mux *http.ServeMux) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

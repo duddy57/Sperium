@@ -87,9 +87,9 @@ func recovered(log *slog.Logger) connect.HandlerOption {
 func deadline(d time.Duration) connect.UnaryInterceptorFunc {
 	return func(next connect.UnaryFunc) connect.UnaryFunc {
 		return func(ctx context.Context, req connect.AnyRequest) (connect.AnyResponse, error) {
-		ctx, cancel := context.WithTimeout(ctx, d)
-		defer cancel()
-		return next(ctx, req)
+			ctx, cancel := context.WithTimeout(ctx, d)
+			defer cancel()
+			return next(ctx, req)
 		}
 	}
 }

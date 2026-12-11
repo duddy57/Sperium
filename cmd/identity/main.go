@@ -58,9 +58,11 @@ func run() error {
 	srv := server.New(log)
 	srv.AddCheck("postgres", pool.Ping)
 
-	orgs := identity.NewHandler(identity.NewMemoryStore())
-
+	store := identity.NewPostgresStore(pool)
+	orgs := identity.NewHandler(store)
 	srv.Handle(identityv1connect.NewOrganizationServiceHandler(orgs, rpc.HandlerOptions(log)))
+	members := identity.NewMemberHandler(store, log)
+	srv.Handle(identityv1connect.NewMembersServiceHandler(members, rpc.HandlerOptions(log)))
 
 	return srv.Run(ctx, config.String("IDENTITY_PORT", "8081"), config.Duration("SHUTDOWN_TIMEOUT", 10*time.Second))
 
